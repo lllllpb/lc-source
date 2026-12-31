@@ -46,7 +46,9 @@ def main():
     for m in manifest.get("apps", []):
         slug, repo = m["slug"], m["repo"]
         png = os.path.join(ICONS, slug + ".png")
-        if m.get("iconURL") and os.path.exists(png):
+        cur = m.get("iconURL") or ""
+        cur_file = os.path.join(ICONS, cur.rsplit("/", 1)[-1]) if cur else ""
+        if cur and cur_file and os.path.exists(cur_file):
             print(f"[{slug}] icon ok")
             continue
         icon = None
