@@ -19,6 +19,8 @@ import tempfile
 import urllib.request
 import zipfile
 
+import iconutil
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MANIFEST = os.path.join(HERE, "apps.json")
 
@@ -93,13 +95,33 @@ def main():
     if args.asset_regex is None:
         args.asset_regex = guess_asset_regex(asset["name"])
 
+    icon = None
     with tempfile.TemporaryDirectory() as td:
         ipa = os.path.join(td, "app.ipa")
         urllib.request.urlretrieve(asset["browser_download_url"], ipa)
         pl = read_ipa_plist(ipa)
+        try:
+            icon = iconutil.icon_from_ipa(ipa)
+        except Exception as e:  # noqa: BLE001
+            print("icon from ipa failed:", e)
+    if not icon:
+        try:
+            icon = iconutil.icon_from_repo(args.repo, os.environ.get("GITHUB_TOKEN"))
+        except Exception as e:  # noqa: BLE001
+            print("icon from repo failed:", e)
     bundle = pl["CFBundleIdentifier"]
     min_os = pl.get("MinimumOSVersion", "15.0")
     app_name = args.name or pl.get("CFBundleDisplayName") or pl.get("CFBundleName") or args.slug
+
+    icon_url = args.icon_url
+    if icon:
+        icons_dir = os.path.join(os.path.dirname(HERE), "icons")
+        os.makedirs(icons_dir, exist_ok=True)
+        with open(os.path.join(icons_dir, args.slug + ".png"), "wb") as f:
+            f.write(icon[1])
+        print(f"icon: {icon[0]} -> icons/{args.slug}.png ({len(icon[1])} bytes)")
+        if not icon_url:
+            icon_url = f"https://lllllpb.github.io/lc-source/icons/{args.slug}.png"
 
     manifest = json.load(open(MANIFEST, encoding="utf-8"))
     entry = {
@@ -111,7 +133,7 @@ def main():
         "developerName": args.repo.split("/")[0],
         "subtitle": args.subtitle,
         "localizedDescription": args.description,
-        "iconURL": args.icon_url,
+        "iconURL": icon_url,
         "tintColor": args.tint_color,
         "minOSVersion": min_os,
     }

@@ -85,6 +85,11 @@ def main():
             src["apps"].append(app)
             by_bundle[m["bundleIdentifier"]] = app
 
+        for k in APP_FIELDS:  # 清单里改了卡片信息（iconURL/subtitle/...）也要同步进 source.json
+            if k in m and app.get(k) != m[k]:
+                app[k] = m[k]
+                changed = True
+
         versions = app.get("versions", [])
         cur = versions[0] if versions else {}
         if (cur.get("version"), cur.get("buildNumber"), cur.get("downloadURL"),
