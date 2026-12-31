@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Poll GitHub releases for every app in scripts/apps.json and refresh source.json.
 
-每个 app 在 source.json 里的 downloadURL 固定为 <download_base><slug>.ipa
-（OpenList /d/ → 302 到 123 云盘 CDN）。文件本体由 NAS 的 sync.py 下载并上传 123 盘。
+downloadURL 直接用上游 GitHub Release 资产地址（仓库分发，无需任何自托管）。
 """
 import json
 import os
@@ -54,7 +53,6 @@ def version_parts(asset, rel, asset_re):
 
 def main():
     manifest = json.load(open(MANIFEST, encoding="utf-8"))
-    base = manifest["download_base"]
     src = json.load(open(SOURCE, encoding="utf-8"))
     by_bundle = {a.get("bundleIdentifier"): a for a in src["apps"]}
     changed = False
@@ -73,7 +71,7 @@ def main():
             "buildNumber": build,
             "date": rel["published_at"],
             "localizedDescription": f"{rel['tag_name']} 未签名 IPA。",
-            "downloadURL": f"{base}{slug}.ipa",
+            "downloadURL": asset["browser_download_url"],
             "size": asset["size"],
             "sha256": (asset.get("digest") or "").split(":", 1)[-1],
             "minOSVersion": m.get("minOSVersion", "15.0"),

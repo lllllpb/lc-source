@@ -7,7 +7,7 @@
 
 默认 asset_regex 自动从文件名推导（第一个数字段=version，第二个=build）；
 文件名里没有版本号时用 release tag 兜底。加完 commit/push 即可，
-Actions 会刷新 source.json，NAS sync 会下载并上传 123 盘。
+Actions 会刷新 source.json。
 """
 import argparse
 import json
@@ -65,7 +65,7 @@ def read_ipa_plist(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("repo", help="owner/repo")
-    ap.add_argument("--slug", required=True, help="文件名/目录键，如 bili -> <download_base>bili.ipa")
+    ap.add_argument("--slug", required=True, help="唯一键（文件名/清单键），如 bili")
     ap.add_argument("--name")
     ap.add_argument("--subtitle", default="")
     ap.add_argument("--description", default="")
@@ -118,7 +118,7 @@ def main():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
     print(json.dumps(entry, ensure_ascii=False, indent=2))
-    print(f"\n已写入 {MANIFEST}：commit+push 后 Actions 会刷新 source.json，NAS 半小时内同步 IPA 到 123 盘。")
+    print(f"\n已写入 {MANIFEST}：commit+push 后 Actions 会刷新 source.json。")
 
 
 if __name__ == "__main__":
