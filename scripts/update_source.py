@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Poll PiliPlus releases and refresh source.json's PiliPlus entry."""
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+REPO = "bggRGjQaUbCoE/PiliPlus"
+ASSET_RE = re.compile(r"^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$")
+MAX_VERSIONS = 5
+HEARTBEAT_DAYS = 45
+
+
+def api(path):
+    req = urllib.request.Request(
+        "https://api.github.com" + path,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "lc-source-updater",
+            **({"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]} if os.environ.get("GITHUB_TOKEN") else {}),
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def main():
+    release = api(f"/repos/{REPO}/releases/latest")
+    assets = [a for a in release["assets"] if ASSET_RE.match(a["name"])]
+    if not assets:
+        print("no matching ios ipa asset in release", release["tag_name"])
+        return 1
+    asset = assets[0]
+    m = ASSET_RE.match(asset["name"])
+    version, build = m["version"], m["build"]
+
+    path = "source.json"
+    src = json.load(open(path, encoding="utf-8"))
+    app = next(a for a in src["apps"] if a["bundleIdentifier"] == "com.example.piliplus")
+    versions = app.get("versions", [])
+    new = {
+        "version": version,
+        "buildVersion": build,
+        "buildNumber": build,
+        "date": release["published_at"],
+        "localizedDescription": f"{release['tag_name']} 未签名 IPA（CI --no-codesign 构建）。",
+        "downloadURL": asset["browser_download_url"],
+        "size": asset["size"],
+        "minOSVersion": versions[0].get("minOSVersion", "15.0") if versions else "15.0",
+    }
+
+    changed = not versions or versions[0].get("downloadURL") != new["downloadURL"] or versions[0].get("version") != version
+    if changed:
+        kept = [v for v in versions if v.get("downloadURL") != new["downloadURL"]][: MAX_VERSIONS - 1]
+        app["versions"] = [new] + kept
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(src, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print("updated:", release["tag_name"], version, build, asset["size"])
+        return 0
+
+    # no update: keep the scheduled workflow alive (GitHub disables it after 60 days without commits)
+    hb = "heartbeat.txt"
+    last = os.path.getmtime(hb) if os.path.exists(hb) else 0
+    if time.time() - last > HEARTBEAT_DAYS * 86400:
+        open(hb, "w").write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
+        print("heartbeat touched")
+    else:
+        print("no change")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
