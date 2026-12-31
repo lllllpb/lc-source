@@ -77,6 +77,19 @@
       "iconURL": "https://lllllpb.github.io/lc-source/icons/cilicili.png",
       "tintColor": "#FB7299",
       "minOSVersion": "26.1"
+    },
+    {
+      "slug": "hentai-park",
+      "repo": "twobirdsfly/Hentai-Park",
+      "asset_regex": "^HentaiPark\\-(?P<version>[0-9.]+)\\-(?P<build>[0-9.]+)\\-ios\\-arm[0-9.]+\\-unsigned\\.ipa$",
+      "name": "HentaiPark",
+      "bundleIdentifier": "com.hentaipark.hentaiPark",
+      "developerName": "twobirdsfly",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/hentai-park.png",
+      "tintColor": "#FB7299",
+      "minOSVersion": "15.0"
     }
   ]
 }

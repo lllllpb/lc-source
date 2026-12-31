@@ -143,6 +143,29 @@
           "minOSVersion": "26.1"
         }
       ]
+    },
+    {
+      "name": "HentaiPark",
+      "bundleIdentifier": "com.hentaipark.hentaiPark",
+      "developerName": "twobirdsfly",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/hentai-park.png",
+      "tintColor": "#FB7299",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "0.19.2",
+          "buildVersion": "107",
+          "buildNumber": "107",
+          "date": "2026-12-31T02:48:13Z",
+          "localizedDescription": "v0.19.2 未签名 IPA。",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
+          "size": 22833955,
+          "sha256": "05744474aa1f91e972c18ecee0b795bcd05594d26cb5045036d18ceb005c52d7",
+          "minOSVersion": "15.0"
+        }
+      ]
     }
   ]
 }
