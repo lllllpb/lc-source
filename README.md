@@ -17,7 +17,13 @@ LiveContainer / AltStore 源（未签名 IPA）。列表见 `scripts/apps.json`�
 
 ## 加一个新的 App
 
-**方式 0（最简，粘贴链接就行）**
+**方式 0（飞牛提交页）**
+
+<https://lc.lpb219.com/> —— 打开后贴 `https://github.com/owner/repo` → 点「提交」，
+飞牛上的小服务（`lc-submit`）代你建带 `add-app` 标签的 issue，页面会显示 Actions 的返回结果（几十秒）。
+页面需要访问 key（`?k=...`，私聊我给）。
+
+**方式 1（GitHub issue 表单，任何人可用）**
 
 打开 <https://github.com/lllllpb/lc-source/issues/new?template=add-app.yml> → 在「仓库链接」里粘贴
 `https://github.com/owner/repo` → 点 `Submit new issue`。
