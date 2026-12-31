@@ -102,6 +102,13 @@ def main():
         else:
             print(f"[{slug}] up to date {version} ({build})")
 
+    known = {m["bundleIdentifier"] for m in manifest["apps"]}
+    kept = [a for a in src["apps"] if a.get("bundleIdentifier") in known]
+    if len(kept) != len(src["apps"]):
+        print(f"pruned {len(src['apps']) - len(kept)} app(s) not in apps.json")
+        src["apps"] = kept
+        changed = True
+
     if changed:
         with open(SOURCE, "w", encoding="utf-8") as f:
             json.dump(src, f, ensure_ascii=False, indent=2)
