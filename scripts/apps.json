@@ -1,0 +1,18 @@
+{
+  "download_base": "https://www.u2773125.nyat.app:49584/d/123%E7%9B%98/ipa/",
+  "apps": [
+    {
+      "slug": "pili",
+      "repo": "bggRGjQaUbCoE/PiliPlus",
+      "asset_regex": "^PiliPlus_ios_(?P<version>[0-9.]+)\\+(?P<build>[0-9]+)\\.ipa$",
+      "name": "PiliPlus",
+      "bundleIdentifier": "com.example.piliplus",
+      "developerName": "bggRGjQaUbCoE",
+      "subtitle": "哔哩哔哩第三方客户端",
+      "localizedDescription": "PiliPlus 是 PiliPala 的活跃继任者，支持推荐/热门/直播/番剧、弹幕、字幕、倍速、离线缓存、DLNA 投屏、SponsorBlock 跳段、多账号、WebDAV 备份、画中画。需 iOS 15+。",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/piliplus.png",
+      "tintColor": "#FB7299",
+      "minOSVersion": "15.0"
+    }
+  ]
+}

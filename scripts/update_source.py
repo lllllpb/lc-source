@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Poll PiliPlus releases and refresh source.json's PiliPlus entry."""
+"""Poll GitHub releases for every app in scripts/apps.json and refresh source.json.
+
+每个 app 在 source.json 里的 downloadURL 固定为 <download_base><slug>.ipa
+（OpenList /d/ → 302 到 123 云盘 CDN）。文件本体由 NAS 的 sync.py 下载并上传 123 盘。
+"""
 import json
 import os
 import re
@@ -7,15 +11,13 @@ import sys
 import time
 import urllib.request
 
-REPO = "bggRGjQaUbCoE/PiliPlus"
-ASSET_RE = re.compile(r"^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$")
 MAX_VERSIONS = 5
 HEARTBEAT_DAYS = 45
-# 国内直连下载：OpenList /d/ → 302 到 123 云盘 CDN（实测家宽 8.8MB/s、沙箱 10.8MB/s）。
-# 文件由 NAS 侧 sync.py 每 30 分钟同步：/vol1/1000/www/ipa/pili.ipa → 123盘 /ipa/pili.ipa。
-# 传输只有 302 那 650 字节走樱花 frp 隧道（10Mbps 上限不再卡大文件）。
-# 备选：OpenList /p/（NAS 直出，1.36MB/s）、gh-proxy.com、自建 CF Worker lc-dl.
-NAS_URL = "https://www.u2773125.nyat.app:49584/d/123%E7%9B%98/ipa/pili.ipa"
+HERE = os.path.dirname(os.path.abspath(__file__))
+MANIFEST = os.path.join(HERE, "apps.json")
+SOURCE = "source.json"
+APP_FIELDS = ("name", "bundleIdentifier", "developerName", "subtitle",
+              "localizedDescription", "iconURL", "tintColor")
 
 
 def api(path):
@@ -31,54 +33,76 @@ def api(path):
         return json.load(r)
 
 
-def pick_release():
+def pick_release(repo, asset_re):
     # /releases/latest skips prerelease=true; PiliPlus tags are often "-pre" builds
-    for rel in api(f"/repos/{REPO}/releases?per_page=30"):
+    for rel in api(f"/repos/{repo}/releases?per_page=30"):
         if rel.get("draft"):
             continue
-        if any(ASSET_RE.match(a["name"]) and a.get("state", "uploaded") == "uploaded" for a in rel["assets"]):
-            return rel
-    return None
+        for a in rel.get("assets", []):
+            if a.get("state", "uploaded") == "uploaded" and asset_re.search(a["name"]):
+                return rel, a
+    return None, None
+
+
+def version_parts(asset, rel, asset_re):
+    m = asset_re.search(asset["name"])
+    gd = m.groupdict() if m else {}
+    version = gd.get("version") or rel["tag_name"].lstrip("vV")
+    build = gd.get("build") or version
+    return version, build
 
 
 def main():
-    release = pick_release()
-    if not release:
-        print("no release with an uploaded ios ipa")
-        return 1
-    assets = [a for a in release["assets"] if ASSET_RE.match(a["name"])]
-    if not assets:
-        print("no matching ios ipa asset in release", release["tag_name"])
-        return 1
-    asset = assets[0]
-    m = ASSET_RE.match(asset["name"])
-    version, build = m["version"], m["build"]
+    manifest = json.load(open(MANIFEST, encoding="utf-8"))
+    base = manifest["download_base"]
+    src = json.load(open(SOURCE, encoding="utf-8"))
+    by_bundle = {a.get("bundleIdentifier"): a for a in src["apps"]}
+    changed = False
 
-    path = "source.json"
-    src = json.load(open(path, encoding="utf-8"))
-    app = next(a for a in src["apps"] if a["bundleIdentifier"] == "com.example.piliplus")
-    versions = app.get("versions", [])
-    new = {
-        "version": version,
-        "buildVersion": build,
-        "buildNumber": build,
-        "date": release["published_at"],
-        "localizedDescription": f"{release['tag_name']} 未签名 IPA（CI --no-codesign 构建）。",
-        "downloadURL": NAS_URL,
-        "size": asset["size"],
-        "sha256": (asset.get("digest") or "").split(":", 1)[-1],
-        "minOSVersion": versions[0].get("minOSVersion", "15.0") if versions else "15.0",
-    }
+    for m in manifest["apps"]:
+        slug, repo = m["slug"], m["repo"]
+        asset_re = re.compile(m.get("asset_regex") or r"\.ipa$")
+        rel, asset = pick_release(repo, asset_re)
+        if not rel:
+            print(f"[{slug}] no release with a matching ipa asset ({repo})")
+            continue
+        version, build = version_parts(asset, rel, asset_re)
+        new = {
+            "version": version,
+            "buildVersion": build,
+            "buildNumber": build,
+            "date": rel["published_at"],
+            "localizedDescription": f"{rel['tag_name']} 未签名 IPA。",
+            "downloadURL": f"{base}{slug}.ipa",
+            "size": asset["size"],
+            "sha256": (asset.get("digest") or "").split(":", 1)[-1],
+            "minOSVersion": m.get("minOSVersion", "15.0"),
+        }
 
-    changed = (not versions or versions[0].get("downloadURL") != new["downloadURL"]
-               or (versions[0].get("version"), versions[0].get("buildNumber")) != (version, build))
+        app = by_bundle.get(m["bundleIdentifier"])
+        if app is None:
+            app = {k: m[k] for k in APP_FIELDS if k in m}
+            app["screenshotURLs"] = []
+            app["versions"] = []
+            src["apps"].append(app)
+            by_bundle[m["bundleIdentifier"]] = app
+
+        versions = app.get("versions", [])
+        cur = versions[0] if versions else {}
+        if (cur.get("version"), cur.get("buildNumber"), cur.get("downloadURL"),
+                cur.get("size"), cur.get("sha256")) != (version, build, new["downloadURL"],
+                                                         new["size"], new["sha256"]):
+            kept = [v for v in versions if (v.get("version"), v.get("buildNumber")) != (version, build)][: MAX_VERSIONS - 1]
+            app["versions"] = [new] + kept
+            changed = True
+            print(f"[{slug}] updated {rel['tag_name']} {version} ({build}) {asset['size']}")
+        else:
+            print(f"[{slug}] up to date {version} ({build})")
+
     if changed:
-        kept = [v for v in versions if (v.get("version"), v.get("buildNumber")) != (version, build)][: MAX_VERSIONS - 1]
-        app["versions"] = [new] + kept
-        with open(path, "w", encoding="utf-8") as f:
+        with open(SOURCE, "w", encoding="utf-8") as f:
             json.dump(src, f, ensure_ascii=False, indent=2)
             f.write("\n")
-        print("updated:", release["tag_name"], version, build, asset["size"])
         return 0
 
     # no update: keep the scheduled workflow alive (GitHub disables it after 60 days without commits)
@@ -87,8 +111,6 @@ def main():
     if time.time() - last > HEARTBEAT_DAYS * 86400:
         open(hb, "w").write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
         print("heartbeat touched")
-    else:
-        print("no change")
     return 0
 
 

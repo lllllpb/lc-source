@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""把新的 App 加进 scripts/apps.json（自动从 GitHub Release 的 IPA 读 bundleId 等）。
+
+用法：
+  python3 scripts/add_app.py <owner/repo> --slug <slug> [--name ...] [--subtitle ...]
+      [--description ...] [--icon-url https://...] [--tint-color #FB7299] [--asset-regex REGEX]
+
+默认 asset_regex 自动从文件名推导（第一个数字段=version，第二个=build）；
+文件名里没有版本号时用 release tag 兜底。加完 commit/push 即可，
+Actions 会刷新 source.json，NAS sync 会下载并上传 123 盘。
+"""
+import argparse
+import json
+import os
+import plistlib
+import re
+import sys
+import tempfile
+import urllib.request
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MANIFEST = os.path.join(HERE, "apps.json")
+
+
+def api(path):
+    req = urllib.request.Request(
+        "https://api.github.com" + path,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "lc-source-add-app",
+            **({"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]} if os.environ.get("GITHUB_TOKEN") else {}),
+        },
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def guess_asset_regex(name):
+    r"""PiliPlus_ios_2.2.2+5765.ipa -> ^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$"""
+    parts = re.split(r"(\d+(?:\.\d+)*)", name)
+    out, seen = [], 0
+    for p in parts:
+        if not p:
+            continue
+        if re.fullmatch(r"\d+(?:\.\d+)*", p):
+            if seen == 0:
+                out.append("(?P<version>[0-9.]+)")
+            elif seen == 1:
+                out.append("(?P<build>[0-9]+)")
+            else:
+                out.append(r"[0-9.]+")
+            seen += 1
+        else:
+            out.append(re.escape(p))
+    return "^" + "".join(out) + "$"
+
+
+def read_ipa_plist(path):
+    with zipfile.ZipFile(path) as z:
+        info = next(n for n in z.namelist() if re.match(r"Payload/[^/]+\.app/Info\.plist$", n))
+        return plistlib.loads(z.read(info))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("repo", help="owner/repo")
+    ap.add_argument("--slug", required=True, help="文件名/目录键，如 bili -> <download_base>bili.ipa")
+    ap.add_argument("--name")
+    ap.add_argument("--subtitle", default="")
+    ap.add_argument("--description", default="")
+    ap.add_argument("--icon-url", default="")
+    ap.add_argument("--tint-color", default="#FB7299")
+    ap.add_argument("--asset-regex")
+    args = ap.parse_args()
+
+    rels = api(f"/repos/{args.repo}/releases?per_page=30")
+    rel = next((r for r in rels if not r.get("draft") and r.get("assets")), None)
+    if not rel:
+        sys.exit("该仓库没有带资产的 GitHub Release（只有 Actions artifact 的不行）")
+    rx = re.compile(args.asset_regex) if args.asset_regex else re.compile(r"\.ipa$", re.I)
+    asset = next((a for a in rel["assets"] if rx.search(a["name"]) and a.get("state", "uploaded") == "uploaded"), None)
+    if not asset:
+        sys.exit(f"release {rel['tag_name']} 里没有匹配 {rx.pattern} 的资产: {[a['name'] for a in rel['assets']]}")
+    if args.asset_regex is None:
+        args.asset_regex = guess_asset_regex(asset["name"])
+
+    with tempfile.TemporaryDirectory() as td:
+        ipa = os.path.join(td, "app.ipa")
+        urllib.request.urlretrieve(asset["browser_download_url"], ipa)
+        pl = read_ipa_plist(ipa)
+    bundle = pl["CFBundleIdentifier"]
+    min_os = pl.get("MinimumOSVersion", "15.0")
+    app_name = args.name or pl.get("CFBundleDisplayName") or pl.get("CFBundleName") or args.slug
+
+    manifest = json.load(open(MANIFEST, encoding="utf-8"))
+    entry = {
+        "slug": args.slug,
+        "repo": args.repo,
+        "asset_regex": args.asset_regex,
+        "name": app_name,
+        "bundleIdentifier": bundle,
+        "developerName": args.repo.split("/")[0],
+        "subtitle": args.subtitle,
+        "localizedDescription": args.description,
+        "iconURL": args.icon_url,
+        "tintColor": args.tint_color,
+        "minOSVersion": min_os,
+    }
+    manifest["apps"] = [a for a in manifest["apps"] if a["slug"] != args.slug] + [entry]
+    with open(MANIFEST, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(json.dumps(entry, ensure_ascii=False, indent=2))
+    print(f"\n已写入 {MANIFEST}：commit+push 后 Actions 会刷新 source.json，NAS 半小时内同步 IPA 到 123 盘。")
+
+
+if __name__ == "__main__":
+    main()
