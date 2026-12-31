@@ -75,13 +75,19 @@ def main():
     args = ap.parse_args()
 
     rels = api(f"/repos/{args.repo}/releases?per_page=30")
-    rel = next((r for r in rels if not r.get("draft") and r.get("assets")), None)
-    if not rel:
-        sys.exit("该仓库没有带资产的 GitHub Release（只有 Actions artifact 的不行）")
     rx = re.compile(args.asset_regex) if args.asset_regex else re.compile(r"\.ipa$", re.I)
-    asset = next((a for a in rel["assets"] if rx.search(a["name"]) and a.get("state", "uploaded") == "uploaded"), None)
-    if not asset:
-        sys.exit(f"release {rel['tag_name']} 里没有匹配 {rx.pattern} 的资产: {[a['name'] for a in rel['assets']]}")
+    rel = asset = None
+    for r in rels:  # 最新 release 可能只有 mac/源码包，往下找第一个带匹配 ipa 的
+        if r.get("draft"):
+            continue
+        asset = next((a for a in r.get("assets", []) if rx.search(a["name"])
+                      and a.get("state", "uploaded") == "uploaded"), None)
+        if asset:
+            rel = r
+            break
+    if not rel:
+        names = [a["name"] for r in rels for a in r.get("assets", [])][:10]
+        sys.exit(f"没有匹配 {rx.pattern} 的 release 资产（最近资产: {names}）；只有 Actions artifact 的不行")
     if args.asset_regex is None:
         args.asset_regex = guess_asset_regex(asset["name"])
 
