@@ -64,6 +64,19 @@
       "iconURL": "https://lllllpb.github.io/lc-source/icons/bilibilimapp.png",
       "tintColor": "#FB7299",
       "minOSVersion": "13.0"
+    },
+    {
+      "slug": "cilicili",
+      "repo": "Rone89/cilicili",
+      "asset_regex": "^bili\\-release\\-unsigned\\.ipa$",
+      "name": "cilicili",
+      "bundleIdentifier": "com.rayc.cilicili",
+      "developerName": "Rone89",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/cilicili.png",
+      "tintColor": "#FB7299",
+      "minOSVersion": "26.1"
     }
   ]
 }
