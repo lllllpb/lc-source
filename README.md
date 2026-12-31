@@ -15,23 +15,34 @@ LiveContainer / AltStore 源（未签名 IPA）。列表见 `scripts/apps.json`�
 |---|---|---|
 | PiliPlus | 2.2.2 (5765) | 上游 GitHub Release 资产（见 `source.json`） |
 
-## 加一个新的 App（三步）
+## 加一个新的 App
 
-前提：该 App 的 GitHub 仓库在 **Releases** 里发 `.ipa` 资产（只有 Actions artifact 不行）。
+**方式 A（推荐，网页点几下，不用本地环境）**
+
+打开 <https://github.com/lllllpb/lc-source/actions/workflows/add-app.yml> → `Run workflow` → 填表：
+
+| 输入 | 说明 |
+|---|---|
+| `repo` | GitHub 仓库 `owner/repo`（必须往 **Releases** 发未签名 `.ipa`） |
+| `slug` | 唯一键，小写字母/数字/连字符，如 `bilisail` |
+| 其余 | 显示名、简介、图标 URL、主题色、`asset_regex` 都能留空（自动填） |
+
+点绿色按钮后 1 分钟，这个 App 就出现在 `source.json`；手机上 LiveContainer 源页面刷新即可。
+
+**方式 B（一句话）**：把 `<owner/repo>` 发给我，我用 `gh workflow run add-app.yml -f repo=... -f slug=...` 代跑。
+
+**方式 C（本地脚本）**
 
 ```bash
-# 1. 加清单（自动下载 IPA 读 bundleId/minOS，自动推导 asset_regex）
 python3 scripts/add_app.py <owner/repo> --slug <slug> --name <名字> \
     --subtitle "一句话简介" --description "详细说明" \
     --icon-url https://lllllpb.github.io/lc-source/icons/<slug>.png
-
-# 2. 图标（可选）：把 PNG 放到 icons/<slug>.png
-# 3. 提交
-git add scripts/apps.json icons && git commit -m "add: <名字>" && git push
+git add scripts/apps.json && git commit -m "add: <名字>" && git push
 ```
 
-之后全自动：Actions（3 小时内，或手动 Run workflow）把新 App 写进 `source.json`（downloadURL = 上游 release 资产地址）。
-手机上 LiveContainer 源页面刷新即可看到。
+图标可选：放到 `icons/<slug>.png` 并把 `iconURL` 填 `https://lllllpb.github.io/lc-source/icons/<slug>.png`。
+
+前提：该 App 的 GitHub 仓库在 **Releases** 里发 `.ipa` 资产（只有 Actions artifact 不行），且是未签名 IPA（LiveContainer 自己签）。
 
 `scripts/apps.json` 一条的结构：
 

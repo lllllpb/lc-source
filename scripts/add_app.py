@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--tint-color", default="#FB7299")
     ap.add_argument("--asset-regex")
     args = ap.parse_args()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", args.slug):
+        sys.exit("slug 只能用小写字母、数字、- 和 _")
 
     rels = api(f"/repos/{args.repo}/releases?per_page=30")
     rx = re.compile(args.asset_regex) if args.asset_regex else re.compile(r"\.ipa$", re.I)

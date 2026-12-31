@@ -1,0 +1,77 @@
+name: add-app
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'GitHub 仓库 owner/repo（必须在 Releases 里发未签名 .ipa）'
+        required: true
+      slug:
+        description: '唯一键，小写字母/数字/连字符，如 bilisail'
+        required: true
+      name:
+        description: 'App 显示名（留空 = 从 IPA 自动读）'
+        required: false
+      subtitle:
+        description: '一句话简介（可选）'
+        required: false
+      description:
+        description: '详细介绍（可选）'
+        required: false
+      icon_url:
+        description: '图标 URL（可选；可留空）'
+        required: false
+      tint_color:
+        description: '主题色（如 #FB7299）'
+        required: false
+        default: '#FB7299'
+      asset_regex:
+        description: 'IPA 文件名正则（留空 = 自动推导）'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-app
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Add app to scripts/apps.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IN_REPO: ${{ inputs.repo }}
+          IN_SLUG: ${{ inputs.slug }}
+          IN_NAME: ${{ inputs.name }}
+          IN_SUBTITLE: ${{ inputs.subtitle }}
+          IN_DESC: ${{ inputs.description }}
+          IN_ICON: ${{ inputs.icon_url }}
+          IN_TINT: ${{ inputs.tint_color }}
+          IN_REGEX: ${{ inputs.asset_regex }}
+        run: |
+          args=( "$IN_REPO" --slug "$IN_SLUG" --tint-color "${IN_TINT:-#FB7299}" )
+          if [ -n "$IN_NAME" ]; then args+=( --name "$IN_NAME" ); fi
+          if [ -n "$IN_SUBTITLE" ]; then args+=( --subtitle "$IN_SUBTITLE" ); fi
+          if [ -n "$IN_DESC" ]; then args+=( --description "$IN_DESC" ); fi
+          if [ -n "$IN_ICON" ]; then args+=( --icon-url "$IN_ICON" ); fi
+          if [ -n "$IN_REGEX" ]; then args+=( --asset-regex "$IN_REGEX" ); fi
+          python3 scripts/add_app.py "${args[@]}"
+      - name: Refresh source.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_source.py
+      - name: Commit
+        env:
+          IN_SLUG: ${{ inputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/apps.json source.json
+          git diff --cached --quiet || (git commit -m "feat: add app $IN_SLUG" && git push)
