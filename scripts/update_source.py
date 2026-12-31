@@ -11,10 +11,11 @@ REPO = "bggRGjQaUbCoE/PiliPlus"
 ASSET_RE = re.compile(r"^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$")
 MAX_VERSIONS = 5
 HEARTBEAT_DAYS = 45
-# 国内直连下载：IPA 由飞牛 NAS 上的 nginx 提供，经樱花 frp(OpenList /p/) 隧道对外，
-# 固定 URL（NAS 侧 cron 自动同步最新版到 /vol1/1000/www/ipa/pili.ipa）。
-# 备选：https://gh-proxy.com/<github url>（白天快、晚高峰慢/不稳）；自建 CF Worker lc-dl.
-NAS_URL = "https://www.u2773125.nyat.app:49584/p/%E9%A3%9E%E7%89%9B/www/ipa/pili.ipa"
+# 国内直连下载：OpenList /d/ → 302 到 123 云盘 CDN（实测家宽 8.8MB/s、沙箱 10.8MB/s）。
+# 文件由 NAS 侧 sync.py 每 30 分钟同步：/vol1/1000/www/ipa/pili.ipa → 123盘 /ipa/pili.ipa。
+# 传输只有 302 那 650 字节走樱花 frp 隧道（10Mbps 上限不再卡大文件）。
+# 备选：OpenList /p/（NAS 直出，1.36MB/s）、gh-proxy.com、自建 CF Worker lc-dl.
+NAS_URL = "https://www.u2773125.nyat.app:49584/d/123%E7%9B%98/ipa/pili.ipa"
 
 
 def api(path):
