@@ -25,6 +25,7 @@ LiveContainer / AltStore 源（未签名 IPA）。列表见 `scripts/apps.json`�
 几秒后 Actions 自动：解析链接 → 拉最新 Release 的 `.ipa` → 读 Info.plist 填 bundleId/最低系统 →
 写进 `scripts/apps.json` → 刷新 `source.json` → 在 issue 里回评结果并关闭 issue。
 手机上 LiveContainer 源页面刷新即可看到。短名、显示名、简介都可留空（自动取）。
+失败会保留 issue 并回评原因；改好链接后编辑 issue（或重开）会重跑。
 
 **方式 A（Actions 表单）**
 
