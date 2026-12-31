@@ -26,8 +26,21 @@ def api(path):
         return json.load(r)
 
 
+def pick_release():
+    # /releases/latest skips prerelease=true; PiliPlus tags are often "-pre" builds
+    for rel in api(f"/repos/{REPO}/releases?per_page=30"):
+        if rel.get("draft"):
+            continue
+        if any(ASSET_RE.match(a["name"]) and a.get("state", "uploaded") == "uploaded" for a in rel["assets"]):
+            return rel
+    return None
+
+
 def main():
-    release = api(f"/repos/{REPO}/releases/latest")
+    release = pick_release()
+    if not release:
+        print("no release with an uploaded ios ipa")
+        return 1
     assets = [a for a in release["assets"] if ASSET_RE.match(a["name"])]
     if not assets:
         print("no matching ios ipa asset in release", release["tag_name"])

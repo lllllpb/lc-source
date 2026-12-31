@@ -2,11 +2,15 @@ name: update-source
 
 on:
   schedule:
-    - cron: '23 */6 * * *'   # every 6h at :23 (UTC)
+    - cron: '17 */3 * * *'   # every 3h at :17 (UTC); avoid :00, GitHub delays/drops top-of-hour
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-source
+  cancel-in-progress: true
 
 jobs:
   update:
