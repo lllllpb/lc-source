@@ -11,6 +11,12 @@ REPO = "bggRGjQaUbCoE/PiliPlus"
 ASSET_RE = re.compile(r"^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$")
 MAX_VERSIONS = 5
 HEARTBEAT_DAYS = 45
+# 自建 Cloudflare Worker 反代（lc-dl.lpb219.com/gh/<owner>/<repo>/releases/download/...），国内可直连
+MIRROR_PREFIX = "https://lc-dl.lpb219.com/gh/"
+
+
+def mirror(url):
+    return MIRROR_PREFIX + url.removeprefix("https://github.com/")
 
 
 def api(path):
@@ -59,14 +65,15 @@ def main():
         "buildNumber": build,
         "date": release["published_at"],
         "localizedDescription": f"{release['tag_name']} 未签名 IPA（CI --no-codesign 构建）。",
-        "downloadURL": asset["browser_download_url"],
+        "downloadURL": mirror(asset["browser_download_url"]),
         "size": asset["size"],
+        "sha256": (asset.get("digest") or "").split(":", 1)[-1],
         "minOSVersion": versions[0].get("minOSVersion", "15.0") if versions else "15.0",
     }
 
     changed = not versions or versions[0].get("downloadURL") != new["downloadURL"] or versions[0].get("version") != version
     if changed:
-        kept = [v for v in versions if v.get("downloadURL") != new["downloadURL"]][: MAX_VERSIONS - 1]
+        kept = [v for v in versions if (v.get("version"), v.get("buildNumber")) != (version, build)][: MAX_VERSIONS - 1]
         app["versions"] = [new] + kept
         with open(path, "w", encoding="utf-8") as f:
             json.dump(src, f, ensure_ascii=False, indent=2)

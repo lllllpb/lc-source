@@ -13,11 +13,18 @@ LiveContainer / AltStore 源（未签名 IPA）。当前收录：**PiliPlus**。
 
 | App | 版本 | 下载 |
 |---|---|---|
-| PiliPlus | 2.2.2 (5765) | 指向 PiliPlus 官方 release 的未签名 IPA |
+| PiliPlus | 2.2.2 (5765) | `https://lc-dl.lpb219.com/gh/...`（自建 Cloudflare Worker 反代 GitHub Release，国内可直连，无需代理） |
 
 ## 更新
 
 改 `source.json` 里 `versions[0]` 的 `version` / `buildVersion` / `buildNumber` / `date` / `downloadURL` / `size` 即可（`versions[0]` 为最新版，LiveContainer 只装第一条）。
+
+## 下载加速（lc-dl Worker）
+
+- `downloadURL` 走 `https://lc-dl.lpb219.com/gh/<owner>/<repo>/releases/download/<tag>/<file>`，
+  由 Cloudflare Worker `lc-dl` 反代 GitHub Release（白名单仅 bggRGjQaUbCoE/PiliPlus），支持 Range / HEAD / 302 跟随。
+- 直连 GitHub 地址仍然可用，把前缀 `https://lc-dl.lpb219.com/gh/` 去掉即可。
+- 每个版本带 `sha256`（来自 GitHub API asset digest），可核对下载完整性。
 
 ## 自动更新
 
