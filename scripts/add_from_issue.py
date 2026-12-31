@@ -120,16 +120,20 @@ def main():
     env = dict(os.environ)
     r2 = subprocess.run([sys.executable, os.path.join(HERE, "update_source.py")],
                         capture_output=True, text=True, env=env)
+    # apps.json 里有 slug；source.json 里没有 slug 字段，用 bundleIdentifier 对应
+    man2 = json.load(open(MANIFEST, encoding="utf-8"))
+    entry = next((a for a in man2["apps"] if a.get("slug") == slug), {})
+    app_name, bundle = entry.get("name", slug), entry.get("bundleIdentifier", "?")
     ver = ""
     try:
         src = json.load(open(SOURCE, encoding="utf-8"))
-        app = next(a for a in src["apps"] if a.get("slug") == slug)
-        v = app["versions"][0]
-        ver = f"- 版本：{v.get('version')}（build {v.get('buildNumber')}）\n- 下载：{v.get('downloadURL')}\n"
-        app_name = app.get("name", slug)
-        bundle = app.get("bundleIdentifier", "?")
+        app = next((a for a in src["apps"] if a.get("bundleIdentifier") == bundle), None)
+        if app:
+            v = app["versions"][0]
+            ver = (f"- 版本：{v.get('version')}（build {v.get('buildNumber')}）\n"
+                   f"- 下载：{v.get('downloadURL')}\n")
     except Exception:  # noqa: BLE001
-        app_name, bundle = slug, "?"
+        pass
 
     emit("added", "true")
     emit("slug", slug)
