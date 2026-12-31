@@ -99,29 +99,6 @@
       ]
     },
     {
-      "name": "哔哩哔哩（去广告）",
-      "bundleIdentifier": "tv.danmaku.bilianime",
-      "developerName": "TouchFriend",
-      "subtitle": "BiliBiliMApp：官方客户端逆向去广告版",
-      "localizedDescription": "",
-      "iconURL": "https://lllllpb.github.io/lc-source/icons/bilibilimapp.png",
-      "tintColor": "#FB7299",
-      "screenshotURLs": [],
-      "versions": [
-        {
-          "version": "8.89.0",
-          "buildVersion": "3.2.0",
-          "buildNumber": "3.2.0",
-          "date": "2026-11-19T07:47:01Z",
-          "localizedDescription": "3.2.0 未签名 IPA。",
-          "downloadURL": "https://github.com/TouchFriend/BiliBiliMApp/releases/download/3.2.0/BiliBiliMApp_8.89.0.v3.2.0.ipa",
-          "size": 283797631,
-          "sha256": "9e69852d4850b355e63eedd6bc30a43ed57c990f5ec3ecfab22f12a6889e52c3",
-          "minOSVersion": "13.0"
-        }
-      ]
-    },
-    {
       "name": "cilicili",
       "bundleIdentifier": "com.rayc.cilicili",
       "developerName": "Rone89",
