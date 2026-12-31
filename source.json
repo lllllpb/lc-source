@@ -28,6 +28,29 @@
           "minOSVersion": "15.0"
         }
       ]
+    },
+    {
+      "name": "LiLite",
+      "bundleIdentifier": "com.liuliuya.PiliNative",
+      "developerName": "liuliuya2333",
+      "subtitle": "另一个 B 站第三方客户端",
+      "localizedDescription": "LiLite（原 PiliNative）—— 轻量 B 站客户端，支持推荐/动态/播放/弹幕。",
+      "iconURL": "",
+      "tintColor": "#FB7299",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.0.80",
+          "buildVersion": "1.0.80",
+          "buildNumber": "1.0.80",
+          "date": "2026-12-16T09:35:29Z",
+          "localizedDescription": "v1.0.80 未签名 IPA。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+          "size": 40195621,
+          "sha256": "0ae28fb5d6458609dd706dce1f5f94cb17aa45be7c43dd407ad3ff0ff92296af",
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ]
 }

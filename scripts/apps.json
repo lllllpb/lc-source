@@ -12,6 +12,19 @@
       "iconURL": "https://lllllpb.github.io/lc-source/icons/piliplus.png",
       "tintColor": "#FB7299",
       "minOSVersion": "15.0"
+    },
+    {
+      "slug": "lili",
+      "repo": "liuliuya2333/LiLite",
+      "asset_regex": "^LiLite\\-(?P<version>[0-9.]+)\\-unsigned\\.ipa$",
+      "name": "LiLite",
+      "bundleIdentifier": "com.liuliuya.PiliNative",
+      "developerName": "liuliuya2333",
+      "subtitle": "另一个 B 站第三方客户端",
+      "localizedDescription": "LiLite（原 PiliNative）—— 轻量 B 站客户端，支持推荐/动态/播放/弹幕。",
+      "iconURL": "",
+      "tintColor": "#FB7299",
+      "minOSVersion": "17.0"
     }
   ]
 }
