@@ -64,6 +64,19 @@
       "iconURL": "https://lllllpb.github.io/lc-source/icons/cilicili.png",
       "tintColor": "#FB7299",
       "minOSVersion": "26.1"
+    },
+    {
+      "slug": "bilibilimapp",
+      "repo": "TouchFriend/BiliBiliMApp",
+      "asset_regex": "^BiliBiliMApp_(?P<version>[0-9.]+)\\.v(?P<build>[0-9]+)\\.ipa$",
+      "name": "哔哩哔哩",
+      "bundleIdentifier": "tv.danmaku.bilianime",
+      "developerName": "TouchFriend",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/bilibilimapp.png",
+      "tintColor": "#FB7299",
+      "minOSVersion": "13.0"
     }
   ]
 }
