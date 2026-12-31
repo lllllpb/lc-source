@@ -11,12 +11,13 @@ REPO = "bggRGjQaUbCoE/PiliPlus"
 ASSET_RE = re.compile(r"^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$")
 MAX_VERSIONS = 5
 HEARTBEAT_DAYS = 45
-# 自建 Cloudflare Worker 反代（lc-dl.lpb219.com/gh/<owner>/<repo>/releases/download/...），国内可直连
-MIRROR_PREFIX = "https://lc-dl.lpb219.com/gh/"
+# 国内直连加速：gh-proxy.com 公益镜像前缀（实测 25MB 约 1.8s / 14MB/s，sha256 与 GitHub digest 一致）
+# 备选：自建 Cloudflare Worker 反代 https://lc-dl.lpb219.com/gh/<owner>/<repo>/releases/download/...（较慢但自主可控）
+MIRROR_PREFIX = "https://gh-proxy.com/"
 
 
 def mirror(url):
-    return MIRROR_PREFIX + url.removeprefix("https://github.com/")
+    return MIRROR_PREFIX + url
 
 
 def api(path):

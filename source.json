@@ -22,7 +22,7 @@
           "buildNumber": "5765",
           "date": "2026-12-30T06:08:53Z",
           "localizedDescription": "2.2.2-pre3 未签名 IPA（CI --no-codesign 构建）。",
-          "downloadURL": "https://lc-dl.lpb219.com/gh/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
+          "downloadURL": "https://gh-proxy.com/https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
           "size": 25433314,
           "sha256": "defb5f0396553b51183ba57b44da038f6c5b828d91640ba0464be758c256d443",
           "minOSVersion": "15.0"
