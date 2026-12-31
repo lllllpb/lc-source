@@ -74,6 +74,29 @@
           "minOSVersion": "15.0"
         }
       ]
+    },
+    {
+      "name": "有个果",
+      "bundleIdentifier": "com.ooiua.hongguo.ios",
+      "developerName": "OOIUa",
+      "subtitle": "",
+      "localizedDescription": "红果，有个果",
+      "iconURL": "",
+      "tintColor": "#FB7299",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "0.2.3",
+          "buildVersion": "4",
+          "buildNumber": "4",
+          "date": "2026-12-30T13:07:52Z",
+          "localizedDescription": "v0.2.3-beta.4 未签名 IPA。",
+          "downloadURL": "https://github.com/OOIUa/hongguo-ios/releases/download/v0.2.3-beta.4/Hongguo-iOS-0.2.3-beta.4-unsigned.ipa",
+          "size": 5296634,
+          "sha256": "bdfbb590437827d1c5c5e62572a199866a85d0794a8c79bb0393c95fb990c13e",
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ]
 }
