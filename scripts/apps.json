@@ -53,19 +53,6 @@
       "minOSVersion": "16.0"
     },
     {
-      "slug": "bilibilimapp",
-      "repo": "TouchFriend/BiliBiliMApp",
-      "asset_regex": "^BiliBiliMApp_(?P<version>[0-9.]+)\\.v(?P<build>[0-9.]+)\\.ipa$",
-      "name": "哔哩哔哩（去广告）",
-      "bundleIdentifier": "tv.danmaku.bilianime",
-      "developerName": "TouchFriend",
-      "subtitle": "BiliBiliMApp：官方客户端逆向去广告版",
-      "localizedDescription": "",
-      "iconURL": "https://lllllpb.github.io/lc-source/icons/bilibilimapp.png",
-      "tintColor": "#FB7299",
-      "minOSVersion": "13.0"
-    },
-    {
       "slug": "cilicili",
       "repo": "Rone89/cilicili",
       "asset_regex": "^bili\\-release\\-unsigned\\.ipa$",
