@@ -17,7 +17,16 @@ LiveContainer / AltStore 源（未签名 IPA）。列表见 `scripts/apps.json`�
 
 ## 加一个新的 App
 
-**方式 A（推荐，网页点几下，不用本地环境）**
+**方式 0（最简，粘贴链接就行）**
+
+打开 <https://github.com/lllllpb/lc-source/issues/new?template=add-app.yml> → 在「仓库链接」里粘贴
+`https://github.com/owner/repo` → 点 `Submit new issue`。
+
+几秒后 Actions 自动：解析链接 → 拉最新 Release 的 `.ipa` → 读 Info.plist 填 bundleId/最低系统 →
+写进 `scripts/apps.json` → 刷新 `source.json` → 在 issue 里回评结果并关闭 issue。
+手机上 LiveContainer 源页面刷新即可看到。短名、显示名、简介都可留空（自动取）。
+
+**方式 A（Actions 表单）**
 
 打开 <https://github.com/lllllpb/lc-source/actions/workflows/add-app.yml> → `Run workflow` → 填表：
 

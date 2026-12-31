@@ -1,0 +1,48 @@
+name: add-app-issue
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: add-app-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'add-app') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Parse issue and add app
+        id: add
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/add_from_issue.py
+      - name: Commit apps.json and source.json
+        if: steps.add.outputs.added == 'true'
+        env:
+          SLUG: ${{ steps.add.outputs.slug }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/apps.json source.json
+          git diff --cached --quiet || (git commit -m "feat: add app $SLUG (issue #$ISSUE)" && git pull --rebase origin main && git push)
+      - name: Comment on issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          CLOSE: ${{ steps.add.outputs.close }}
+        run: |
+          if [ -f add-comment.md ]; then gh issue comment "$ISSUE" --body-file add-comment.md; fi
+          if [ "$CLOSE" = "true" ]; then gh issue close "$ISSUE"; fi

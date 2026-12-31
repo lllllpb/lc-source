@@ -1,0 +1,23 @@
+name: 添加 App（粘贴仓库链接）
+description: 粘贴一个 GitHub 仓库地址，Actions 会自动拉它的 Release IPA 加进本源。
+title: "add: "
+labels: ["add-app"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: 仓库链接
+      description: 直接粘贴 GitHub 仓库地址，例如 https://github.com/CKopoer/BiliSail
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: 短名（可留空）
+      description: 作为清单键；小写字母/数字/-/_，留空就自动取仓库名
+  - type: textarea
+    id: note
+    attributes:
+      label: 备注（可留空）
+      description: 显示名或一句话简介等；留空就自动从 IPA 里读
