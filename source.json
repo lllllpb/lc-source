@@ -51,6 +51,29 @@
           "minOSVersion": "17.0"
         }
       ]
+    },
+    {
+      "name": "BiliSail",
+      "bundleIdentifier": "dev.bilisail.bilisail",
+      "developerName": "CKopoer",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "",
+      "tintColor": "#FB7299",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.3.5",
+          "buildVersion": "0",
+          "buildNumber": "0",
+          "date": "2026-12-30T14:49:20Z",
+          "localizedDescription": "v1.3.5+0 未签名 IPA。",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B0/BiliSail-1.3.5%2B0-ios-arm64-unsigned.ipa",
+          "size": 49553154,
+          "sha256": "a60a06d196bc5403e59d172697084aada490d3f71a89888e8a5b666322da2d82",
+          "minOSVersion": "15.0"
+        }
+      ]
     }
   ]
 }

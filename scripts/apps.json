@@ -25,6 +25,19 @@
       "iconURL": "",
       "tintColor": "#FB7299",
       "minOSVersion": "17.0"
+    },
+    {
+      "slug": "bilisail",
+      "repo": "CKopoer/BiliSail",
+      "asset_regex": "^BiliSail\\-(?P<version>[0-9.]+)\\+(?P<build>[0-9]+)\\-ios\\-arm[0-9.]+\\-unsigned\\.ipa$",
+      "name": "BiliSail",
+      "bundleIdentifier": "dev.bilisail.bilisail",
+      "developerName": "CKopoer",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "",
+      "tintColor": "#FB7299",
+      "minOSVersion": "15.0"
     }
   ]
 }
