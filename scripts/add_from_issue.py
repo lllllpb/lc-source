@@ -111,6 +111,8 @@ def main():
     if note:
         args += ["--description", note]
     r = subprocess.run(args, capture_output=True, text=True)
+    if r.stdout:
+        print(r.stdout.strip())
     if r.returncode != 0:
         err = (r.stderr or r.stdout or "").strip().splitlines()[-3:]
         fail(f"`{repo}` 拉取失败：\n\n```\n" + "\n".join(err)[-800:] + "\n```")
