@@ -49,7 +49,7 @@ def guess_asset_regex(name):
             if seen == 0:
                 out.append("(?P<version>[0-9.]+)")
             elif seen == 1:
-                out.append("(?P<build>[0-9]+)")
+                out.append("(?P<build>[0-9.]+)")
             else:
                 out.append(r"[0-9.]+")
             seen += 1

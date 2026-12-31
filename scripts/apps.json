@@ -68,7 +68,7 @@
     {
       "slug": "bilibilimapp",
       "repo": "TouchFriend/BiliBiliMApp",
-      "asset_regex": "^BiliBiliMApp_(?P<version>[0-9.]+)\\.v(?P<build>[0-9]+)\\.ipa$",
+      "asset_regex": "^BiliBiliMApp_(?P<version>[0-9.]+)\\.v(?P<build>[0-9.]+)\\.ipa$",
       "name": "哔哩哔哩",
       "bundleIdentifier": "tv.danmaku.bilianime",
       "developerName": "TouchFriend",
