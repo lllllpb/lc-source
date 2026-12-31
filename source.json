@@ -1,0 +1,32 @@
+{
+  "name": "lpb 自用源",
+  "identifier": "com.lllllpb.lcsource",
+  "subtitle": "LiveContainer 未签名 IPA",
+  "description": "自用 LiveContainer / AltStore 源，收录第三方未签名 IPA（当前：PiliPlus）。",
+  "website": "https://github.com/lllllpb/lc-source",
+  "tintColor": "#FB7299",
+  "apps": [
+    {
+      "name": "PiliPlus",
+      "bundleIdentifier": "com.example.piliplus",
+      "developerName": "bggRGjQaUbCoE",
+      "subtitle": "哔哩哔哩第三方客户端",
+      "localizedDescription": "PiliPlus 是 PiliPala 的活跃继任者，支持推荐/热门/直播/番剧、弹幕、字幕、倍速、离线缓存、DLNA 投屏、SponsorBlock 跳段、多账号、WebDAV 备份、画中画。需 iOS 15+。",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/piliplus.png",
+      "tintColor": "#FB7299",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "2.2.2",
+          "buildVersion": "5765",
+          "buildNumber": "5765",
+          "date": "2026-12-30T06:08:53Z",
+          "localizedDescription": "2.2.2-pre3 未签名 IPA（CI --no-codesign 构建）。",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
+          "size": 25433314,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ]
+}
