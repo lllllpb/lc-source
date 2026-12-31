@@ -12,7 +12,7 @@
       "developerName": "bggRGjQaUbCoE",
       "subtitle": "哔哩哔哩第三方客户端",
       "localizedDescription": "PiliPlus 是 PiliPala 的活跃继任者，支持推荐/热门/直播/番剧、弹幕、字幕、倍速、离线缓存、DLNA 投屏、SponsorBlock 跳段、多账号、WebDAV 备份、画中画。需 iOS 15+。",
-      "iconURL": "https://lllllpb.github.io/lc-source/icons/piliplus.png",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/pili.png",
       "tintColor": "#FB7299",
       "screenshotURLs": [],
       "versions": [
@@ -35,7 +35,7 @@
       "developerName": "liuliuya2333",
       "subtitle": "另一个 B 站第三方客户端",
       "localizedDescription": "LiLite（原 PiliNative）—— 轻量 B 站客户端，支持推荐/动态/播放/弹幕。",
-      "iconURL": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/lili.png",
       "tintColor": "#FB7299",
       "screenshotURLs": [],
       "versions": [
@@ -58,7 +58,7 @@
       "developerName": "CKopoer",
       "subtitle": "",
       "localizedDescription": "",
-      "iconURL": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/bilisail.png",
       "tintColor": "#FB7299",
       "screenshotURLs": [],
       "versions": [
@@ -81,7 +81,7 @@
       "developerName": "OOIUa",
       "subtitle": "",
       "localizedDescription": "红果，有个果",
-      "iconURL": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/hongguo-ios.png",
       "tintColor": "#FB7299",
       "screenshotURLs": [],
       "versions": [
