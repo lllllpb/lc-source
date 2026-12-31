@@ -99,29 +99,6 @@
       ]
     },
     {
-      "name": "cilicili",
-      "bundleIdentifier": "com.rayc.cilicili",
-      "developerName": "Rone89",
-      "subtitle": "cilicili：B 站第三方客户端",
-      "localizedDescription": "",
-      "iconURL": "https://lllllpb.github.io/lc-source/icons/cilicili.png",
-      "tintColor": "#00A1D6",
-      "screenshotURLs": [],
-      "versions": [
-        {
-          "version": "2.3.2",
-          "buildVersion": "2.3.2",
-          "buildNumber": "2.3.2",
-          "date": "2026-12-30T11:53:42Z",
-          "localizedDescription": "v2.3.2 未签名 IPA。",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.2/bili-release-unsigned.ipa",
-          "size": 27950890,
-          "sha256": "dbaebf9ecd7db78060bcd5dcc4bd4cc1be04b1dfb58bd91df0e8ac812346d6c3",
-          "minOSVersion": "26.1"
-        }
-      ]
-    },
-    {
       "name": "哔哩哔哩（去广告）",
       "bundleIdentifier": "tv.danmaku.bilianime",
       "developerName": "TouchFriend",
