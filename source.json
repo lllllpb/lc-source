@@ -132,6 +132,17 @@
       "screenshotURLs": [],
       "versions": [
         {
+          "version": "0.20.0",
+          "buildVersion": "109",
+          "buildNumber": "109",
+          "date": "2026-12-31T19:03:11Z",
+          "localizedDescription": "v0.20.0 未签名 IPA。",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.20.0/HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+          "size": 23413798,
+          "sha256": "5caf7ab2f7119016a7338b8307eb771ea31a8b2678323a029e7ed7bfb40bc0ea",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.19.2",
           "buildVersion": "107",
           "buildNumber": "107",
