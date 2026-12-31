@@ -90,6 +90,19 @@
       "iconURL": "https://lllllpb.github.io/lc-source/icons/hentai-park.png",
       "tintColor": "#FB7299",
       "minOSVersion": "15.0"
+    },
+    {
+      "slug": "coolapk-desktop",
+      "repo": "coolapk-desktop/coolapk-desktop",
+      "asset_regex": "^coolapk\\-v(?P<version>[0-9.]+)\\-beta\\.(?P<build>[0-9.]+)\\-ios\\-arm[0-9.]+\\-unsigned\\.ipa$",
+      "name": "coolapk-desktop",
+      "bundleIdentifier": "com.coolapk.desktop",
+      "developerName": "coolapk-desktop",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/coolapk-desktop.png",
+      "tintColor": "#FB7299",
+      "minOSVersion": "14.0"
     }
   ]
 }
