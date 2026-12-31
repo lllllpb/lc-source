@@ -13,19 +13,26 @@ LiveContainer / AltStore 源（未签名 IPA）。当前收录：**PiliPlus**。
 
 | App | 版本 | 下载 |
 |---|---|---|
-| PiliPlus | 2.2.2 (5765) | `https://gh-proxy.com/https://github.com/...`（国内直连镜像，无需代理；实测约 14MB/s） |
+| PiliPlus | 2.2.2 (5765) | `https://www.u2773125.nyat.app:49584/p/...`（飞牛 NAS 自托管，樱花 frp 10Mbit 隧道，国内直连 ~1.3MB/s） |
 
 ## 更新
 
 改 `source.json` 里 `versions[0]` 的 `version` / `buildVersion` / `buildNumber` / `date` / `downloadURL` / `size` 即可（`versions[0]` 为最新版，LiveContainer 只装第一条）。
 
-## 下载加速
+## 下载地址（自托管，国内直连）
 
-- `downloadURL` 走 `https://gh-proxy.com/` + GitHub Release 原地址（国内直连，无需代理，实测 25MB 约 1.8s）。
-- 备选 1（自建、自主可控，速度较慢）：`https://lc-dl.lpb219.com/gh/<owner>/<repo>/releases/download/<tag>/<file>`
-  —— Cloudflare Worker `lc-dl` 反代 GitHub Release（白名单仅 bggRGjQaUbCoE/PiliPlus），支持 Range / HEAD / 302 跟随。
-- 备选 2：原始 GitHub 地址（去掉 `https://gh-proxy.com/` 前缀）。
+- 主用：`https://www.u2773125.nyat.app:49584/p/%E9%A3%9E%E7%89%9B/www/ipa/pili.ipa`
+  —— 文件在飞牛 NAS `/vol1/1000/www/ipa/pili.ipa`（nginx `ipa-web` :8088 同目录），经 OpenList（本地存储「/飞牛」）
+  + 樱花 frp 隧道对外，**固定 URL**，账号限速 10 Mbit/s（实测 ~1.3MB/s，25MB 约 19s），不依赖任何 GitHub 镜像。
+- 家里 Wi-Fi 可用 LAN 直取（~280MB/s）：`http://192.168.1.145:8088/pili.ipa`
+- 备选：`https://gh-proxy.com/` + GitHub Release 原地址（白天快、晚高峰被限速/超时）；CF Worker `https://lc-dl.lpb219.com/gh/...`；GitHub 原地址。
 - 每个版本带 `sha256`（来自 GitHub API asset digest），可核对下载完整性：`shasum -a 256 文件.ipa`。
+
+## NAS 同步
+
+`/vol1/1000/docker/lc-source-sync/sync.py`（root crontab 每 30 分钟）：
+读 GitHub API → 有新版本就下载 → 校验 sha256（对 GitHub digest）→ 原子替换 `pili.ipa` → 写 `.pili-state.json` 并 Bark 推送。
+因为 URL 固定，source.json 的 `downloadURL` 不用再变，只有 version/build/size/sha256 随 Actions 更新。
 
 ## 自动更新
 

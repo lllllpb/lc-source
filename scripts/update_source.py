@@ -11,13 +11,10 @@ REPO = "bggRGjQaUbCoE/PiliPlus"
 ASSET_RE = re.compile(r"^PiliPlus_ios_(?P<version>[0-9.]+)\+(?P<build>[0-9]+)\.ipa$")
 MAX_VERSIONS = 5
 HEARTBEAT_DAYS = 45
-# 国内直连加速：gh-proxy.com 公益镜像前缀（实测 25MB 约 1.8s / 14MB/s，sha256 与 GitHub digest 一致）
-# 备选：自建 Cloudflare Worker 反代 https://lc-dl.lpb219.com/gh/<owner>/<repo>/releases/download/...（较慢但自主可控）
-MIRROR_PREFIX = "https://gh-proxy.com/"
-
-
-def mirror(url):
-    return MIRROR_PREFIX + url
+# 国内直连下载：IPA 由飞牛 NAS 上的 nginx 提供，经樱花 frp(OpenList /p/) 隧道对外，
+# 固定 URL（NAS 侧 cron 自动同步最新版到 /vol1/1000/www/ipa/pili.ipa）。
+# 备选：https://gh-proxy.com/<github url>（白天快、晚高峰慢/不稳）；自建 CF Worker lc-dl.
+NAS_URL = "https://www.u2773125.nyat.app:49584/p/%E9%A3%9E%E7%89%9B/www/ipa/pili.ipa"
 
 
 def api(path):
@@ -66,13 +63,14 @@ def main():
         "buildNumber": build,
         "date": release["published_at"],
         "localizedDescription": f"{release['tag_name']} 未签名 IPA（CI --no-codesign 构建）。",
-        "downloadURL": mirror(asset["browser_download_url"]),
+        "downloadURL": NAS_URL,
         "size": asset["size"],
         "sha256": (asset.get("digest") or "").split(":", 1)[-1],
         "minOSVersion": versions[0].get("minOSVersion", "15.0") if versions else "15.0",
     }
 
-    changed = not versions or versions[0].get("downloadURL") != new["downloadURL"] or versions[0].get("version") != version
+    changed = (not versions or versions[0].get("downloadURL") != new["downloadURL"]
+               or (versions[0].get("version"), versions[0].get("buildNumber")) != (version, build))
     if changed:
         kept = [v for v in versions if (v.get("version"), v.get("buildNumber")) != (version, build)][: MAX_VERSIONS - 1]
         app["versions"] = [new] + kept
