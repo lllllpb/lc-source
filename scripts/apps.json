@@ -72,8 +72,8 @@
       "name": "coolapk-desktop",
       "bundleIdentifier": "com.coolapk.desktop",
       "developerName": "coolapk-desktop",
-      "subtitle": "",
-      "localizedDescription": "",
+      "subtitle": "酷安跨平台桌面版",
+      "localizedDescription": "酷安（coolapk）跨平台桌面客户端。",
       "iconURL": "https://lllllpb.github.io/lc-source/icons/coolapk-desktop.png",
       "tintColor": "#FB7299",
       "minOSVersion": "14.0"
