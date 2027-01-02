@@ -187,6 +187,29 @@
           "minOSVersion": "14.0"
         }
       ]
+    },
+    {
+      "name": "文析助手",
+      "bundleIdentifier": "com.asterlink.app",
+      "developerName": "z7786",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/wenxi.png",
+      "tintColor": "#FB7299",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "2.6.0",
+          "buildVersion": "260",
+          "buildNumber": "260",
+          "date": "2026-12-05T09:08:01Z",
+          "localizedDescription": "v2.6.0+260 未签名 IPA。",
+          "downloadURL": "https://github.com/z7786/wenxi/releases/download/v2.6.0%2B260/asterlink-2.6.0%2B260-ios-arm64-unsigned.ipa",
+          "size": 40347377,
+          "sha256": "328f4ae4c28f3f822969d02a18e4f08e82ccdb4541b761e358e6f44c649b2345",
+          "minOSVersion": "13.0"
+        }
+      ]
     }
   ]
 }

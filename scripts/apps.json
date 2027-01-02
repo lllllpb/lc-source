@@ -77,6 +77,19 @@
       "iconURL": "https://lllllpb.github.io/lc-source/icons/coolapk-desktop.png",
       "tintColor": "#FB7299",
       "minOSVersion": "14.0"
+    },
+    {
+      "slug": "wenxi",
+      "repo": "z7786/wenxi",
+      "asset_regex": "^asterlink\\-(?P<version>[0-9.]+)\\+(?P<build>[0-9.]+)\\-ios\\-arm[0-9.]+\\-unsigned\\.ipa$",
+      "name": "文析助手",
+      "bundleIdentifier": "com.asterlink.app",
+      "developerName": "z7786",
+      "subtitle": "",
+      "localizedDescription": "",
+      "iconURL": "https://lllllpb.github.io/lc-source/icons/wenxi.png",
+      "tintColor": "#FB7299",
+      "minOSVersion": "13.0"
     }
   ]
 }
