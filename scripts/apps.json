@@ -85,8 +85,8 @@
       "name": "文析助手",
       "bundleIdentifier": "com.asterlink.app",
       "developerName": "z7786",
-      "subtitle": "",
-      "localizedDescription": "",
+      "subtitle": "跨平台网盘解析与管理（17 家网盘）",
+      "localizedDescription": "文析助手（AsterLink）：跨平台聚合网盘解析与管理软件，支持 17 家主流网盘解析，iOS / Android / Windows / macOS 全平台。",
       "iconURL": "https://lllllpb.github.io/lc-source/icons/wenxi.png",
       "tintColor": "#FB7299",
       "minOSVersion": "13.0"
